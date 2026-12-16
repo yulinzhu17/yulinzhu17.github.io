@@ -56,8 +56,18 @@ window.addEventListener('scroll', () => {
   lastScrollY = currentY;
 }, { passive: true });
 
-// Live Hong Kong clock (tabular 24h).
+// Live Hong Kong clock (tabular 24h) and Jan 1, 2027 role-prefix switch.
 const clock = document.querySelector('#hk-clock');
+const JAN_1_2027_HKT = Date.parse('2027-01-01T00:00:00+08:00');
+const incomingNodes = document.querySelectorAll('[data-incoming]');
+
+function syncDateDependentCopy(nowMs) {
+  const isOnOrAfterJan2027 = nowMs >= JAN_1_2027_HKT;
+  incomingNodes.forEach(node => {
+    node.hidden = isOnOrAfterJan2027;
+  });
+}
+
 function updateClock() {
   const now = new Date();
   clock.dateTime = now.toISOString();
@@ -67,76 +77,10 @@ function updateClock() {
     minute: '2-digit',
     hour12: false
   }).format(now);
+  syncDateDependentCopy(now.getTime());
 }
 updateClock();
 setInterval(updateClock, 30000);
-
-// Places switcher.
-const cities = {
-  beijing: {
-    code: 'BJS',
-    kicker: '01 / China',
-    title: 'Beijing',
-    description: 'Born here.'
-  },
-  toronto: {
-    code: 'YYZ',
-    kicker: '02 / Canada',
-    title: 'Toronto',
-    description: 'Attended elementary school through part of high school here. Played at the highest level of baseball for my age since middle school. City champion and provincial finalist. Proud alum of the Etobicoke Rangers and Ontario Royals.'
-  },
-  connecticut: {
-    code: 'CT',
-    kicker: '03 / 2017',
-    title: 'Connecticut',
-    description: 'Graduated from The Hotchkiss School with my high school diploma and played varsity baseball there.'
-  },
-  baltimore: {
-    code: 'BWI',
-    kicker: '04 / 2017–2021',
-    title: 'Baltimore',
-    description: 'Johns Hopkins · Applied Math & Statistics.'
-  },
-  newyork: {
-    code: 'NYC',
-    kicker: '05 / 2022–2023',
-    title: 'New York',
-    description: 'Columbia · Financial Engineering.'
-  },
-  hongkong: {
-    code: 'HKG',
-    kicker: '06 / Now',
-    title: 'Hong Kong',
-    description: 'CUHK Statistics PhD. Jain Global, Pulsar Trading & Kronos Research.'
-  }
-};
-
-const cityButtons = document.querySelectorAll('[data-city]');
-cityButtons.forEach(button => button.addEventListener('click', () => {
-  const city = cities[button.dataset.city];
-  if (!city) return;
-  cityButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  ['code', 'kicker', 'title', 'description'].forEach(key => {
-    document.getElementById(`city-${key}`).textContent = city[key];
-  });
-}));
-
-function stepCity(step) {
-  const buttons = [...cityButtons];
-  const active = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
-  const next = buttons[(active + step + buttons.length) % buttons.length];
-  next.click();
-  return next;
-}
-
-document.querySelector('.next-city').addEventListener('click', () => stepCity(1));
-document.querySelector('.route-track').addEventListener('keydown', event => {
-  if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(event.key)) {
-    event.preventDefault();
-    const dir = (event.key === 'ArrowLeft' || event.key === 'ArrowUp') ? -1 : 1;
-    stepCity(dir).focus();
-  }
-});
 
 // Work location filter.
 const filterButtons = document.querySelectorAll('[data-filter]');

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261216-lotech5">
-  <script src="site.js?v=20261216-lotech5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261217-lotech8">
+  <script src="site.js?v=20261217-lotech8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,8 +20,8 @@
     <div class="container nav-wrap">
       <a class="wordmark" href="#home" aria-label="Yulin Zhu, home">YULIN ZHU</a>
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#journey">Places</a>
         <a href="#experience">Work</a>
+        <a href="#research">Research</a>
         <a href="#education">Study</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -53,8 +53,8 @@
         <div class="container">Contents</div>
       </div>
       <nav class="index-nav" aria-label="Index navigation">
-        <a href="#journey" data-drawer-link><span class="container index-row"><span>Places</span><span class="index-meta">01 · Beijing to Hong Kong <i aria-hidden="true">→</i></span></span></a>
-        <a href="#experience" data-drawer-link><span class="container index-row"><span>Work</span><span class="index-meta">02 · Quantitative Research &amp; Trading <i aria-hidden="true">→</i></span></span></a>
+        <a href="#experience" data-drawer-link><span class="container index-row"><span>Work</span><span class="index-meta">01 · Quantitative Research &amp; Trading <i aria-hidden="true">→</i></span></span></a>
+        <a href="#research" data-drawer-link><span class="container index-row"><span>Research</span><span class="index-meta">02 · Research Interests <i aria-hidden="true">→</i></span></span></a>
         <a href="#education" data-drawer-link><span class="container index-row"><span>Study</span><span class="index-meta">03 · CUHK, Columbia, Johns Hopkins, Hotchkiss <i aria-hidden="true">→</i></span></span></a>
         <a href="#teaching" data-drawer-link><span class="container index-row"><span>Teaching</span><span class="index-meta">RMSC2001 · Risk Management <i aria-hidden="true">→</i></span></span></a>
         <a href="#baseball" data-drawer-link><span class="container index-row"><span>Photos</span><span class="index-meta">04 <i aria-hidden="true">→</i></span></span></a>
@@ -74,6 +74,7 @@
           <div class="hero-copy">
             <h1>Yulin Zhu. <span class="tone-muted">Stochastic control and quantitative finance.</span></h1>
             <p class="hero-lead">PhD candidate in Statistics at The Chinese University of Hong Kong, supervised by Prof. Tony Sit and Prof. Hoi-Ying Wong.</p>
+            <p class="hero-status"><i class="live-dot" aria-hidden="true"></i><span id="jain-hero-role"><span data-incoming>Incoming </span>Analyst Intern at Jain Global, Jan 2027 – May 2027</span></p>
             <div class="hero-actions">
               <a class="inline-cta uppercase-cta" href="#experience">Selected work <span aria-hidden="true">→</span></a>
               <a class="inline-cta muted-cta" href="#education">Academic background <span aria-hidden="true">→</span></a>
@@ -90,75 +91,7 @@
             <span>Stochastic Control</span>
             <span>Quantitative Finance</span>
             <span>Baseball</span>
-            <a href="#journey">Places ↓</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="journey" class="journey section-stone">
-      <div class="container">
-        <div class="split-header" data-reveal>
-          <div>
-            <p class="eyebrow status-eyebrow">Places</p>
-            <h2>Six stops across three continents. <span class="tone-muted">From Beijing and Toronto to Hong Kong.</span></h2>
-          </div>
-        </div>
-
-        <div class="journey-switcher" data-reveal>
-          <div class="route-track" role="group" aria-label="Explore my journey">
-            <button type="button" data-city="beijing" aria-pressed="false">
-              <span class="radio-dot" aria-hidden="true"></span>
-              <span class="stop-number">01</span>
-              <span class="stop-name">Beijing</span>
-              <span class="stop-code">BJS</span>
-            </button>
-            <button type="button" data-city="toronto" aria-pressed="false">
-              <span class="radio-dot" aria-hidden="true"></span>
-              <span class="stop-number">02</span>
-              <span class="stop-name">Toronto</span>
-              <span class="stop-code">YYZ</span>
-            </button>
-            <button type="button" data-city="connecticut" aria-pressed="false">
-              <span class="radio-dot" aria-hidden="true"></span>
-              <span class="stop-number">03</span>
-              <span class="stop-name">Connecticut</span>
-              <span class="stop-code">CT</span>
-            </button>
-            <button type="button" data-city="baltimore" aria-pressed="false">
-              <span class="radio-dot" aria-hidden="true"></span>
-              <span class="stop-number">04</span>
-              <span class="stop-name">Baltimore</span>
-              <span class="stop-code">BWI</span>
-            </button>
-            <button type="button" data-city="newyork" aria-pressed="false">
-              <span class="radio-dot" aria-hidden="true"></span>
-              <span class="stop-number">05</span>
-              <span class="stop-name">New York</span>
-              <span class="stop-code">NYC</span>
-            </button>
-            <button type="button" data-city="hongkong" aria-pressed="true">
-              <span class="radio-dot" aria-hidden="true"></span>
-              <span class="stop-number">06</span>
-              <span class="stop-name">Hong Kong</span>
-              <span class="stop-code">HKG</span>
-            </button>
-          </div>
-
-          <div class="city-stage">
-            <div class="city-sheet" aria-live="polite" aria-atomic="true">
-              <div class="sheet-topbar">
-                <span class="sheet-kicker" id="city-kicker">06 / Now</span>
-                <button class="next-city" type="button" aria-label="Next city">Next <span aria-hidden="true">→</span></button>
-              </div>
-              <div class="city-sheet-body">
-                <span class="city-code" id="city-code" aria-hidden="true">HKG</span>
-                <div class="city-copy">
-                  <h3 id="city-title">Hong Kong</h3>
-                  <p id="city-description">CUHK Statistics PhD. Jain Global, Pulsar Trading &amp; Kronos Research.</p>
-                </div>
-              </div>
-            </div>
+            <a href="#experience">Work ↓</a>
           </div>
         </div>
       </div>
@@ -275,6 +208,35 @@
       </div>
     </section>
 
+    <section id="research" class="research">
+      <div class="container">
+        <div class="research-layout" data-reveal>
+          <div class="research-heading">
+            <p class="eyebrow status-eyebrow">Research</p>
+            <h2>Research interests.</h2>
+          </div>
+          <ul class="research-grid" aria-label="Research interests">
+            <li class="research-item">
+              <span class="research-index">01</span>
+              <h3>Quantitative Finance</h3>
+            </li>
+            <li class="research-item">
+              <span class="research-index">02</span>
+              <h3>Algorithmic Trading</h3>
+            </li>
+            <li class="research-item">
+              <span class="research-index">03</span>
+              <h3>Decentralized Finance</h3>
+            </li>
+            <li class="research-item">
+              <span class="research-index">04</span>
+              <h3>Agentic AI Design and Evaluation</h3>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="education" class="education section-stone">
       <div class="container">
         <div class="split-header" data-reveal>
@@ -352,7 +314,7 @@
     <section id="baseball" class="baseball section-white">
       <div class="container baseball-grid" data-reveal>
         <div class="baseball-copy">
-          <p class="eyebrow status-eyebrow">04</p>
+          <p class="eyebrow status-eyebrow">Photos</p>
           <a class="outlined-btn" href="#home">Play <span aria-hidden="true">↑</span></a>
         </div>
 
@@ -402,8 +364,8 @@
         <div class="footer-col">
           <p class="footer-col-label">Navigate</p>
           <ul class="footer-links">
-            <li><a href="#journey">Places</a></li>
             <li><a href="#experience">Work</a></li>
+            <li><a href="#research">Research</a></li>
             <li><a href="#education">Study</a></li>
             <li><a href="https://github.com/yulinzhu17" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
           </ul>
