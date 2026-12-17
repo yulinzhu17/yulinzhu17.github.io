@@ -389,6 +389,17 @@ h2 {
   color: var(--ink-secondary);
 }
 
+mark.hl-yellow {
+  background: linear-gradient(180deg, transparent 10%, #fff078 10%, #fff078 92%, transparent 92%);
+  color: var(--ink);
+  font-weight: 400;
+  padding: 0 0.22em;
+  margin: 0 -0.04em;
+  border-radius: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 @keyframes lt-bullet-blink {
   0%, 54% {
     opacity: 1;
