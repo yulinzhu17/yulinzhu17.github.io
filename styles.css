@@ -423,7 +423,7 @@ mark.hl-yellow {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -436,14 +436,8 @@ mark.hl-yellow {
   opacity: 0.56;
 }
 
-.uppercase-cta {
-  font-size: 14px;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-}
-
 .muted-cta {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--ink-muted);
 }
@@ -813,41 +807,32 @@ mark.hl-yellow {
   grid-column: 1 / span 4;
 }
 
-.research-grid {
+.research-list {
   grid-column: 5 / span 8;
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  border-top: 1px solid var(--line);
 }
 
 .research-item {
-  background: var(--bg-stone-soft);
-  border: 1px solid var(--line);
-  padding: 20px 24px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+  color: var(--ink);
 }
 
 .research-index {
-  display: block;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed var(--line);
   font: 400 12px/1 var(--mono);
   color: var(--ink-subtle);
   font-variant-numeric: tabular-nums;
-}
-
-.research-item h3 {
-  font-size: 19px;
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.018em;
-  color: var(--ink);
-  margin: 0;
 }
 
 /* Section 03: Study & Teaching */
@@ -944,8 +929,8 @@ mark.hl-yellow {
 }
 
 .education-card .degree-year {
-  font: 400 13px/1.3 var(--mono);
-  color: var(--ink-subtle);
+  font: 400 14px/1.3 var(--mono);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1374,7 +1359,7 @@ html.js-ready [data-reveal].is-visible {
   }
 
   .research-heading,
-  .research-grid {
+  .research-list {
     grid-column: 1 / -1;
   }
 
@@ -1435,10 +1420,6 @@ html.js-ready [data-reveal].is-visible {
 
   .gallery {
     padding: 12px;
-  }
-
-  .research-grid {
-    grid-template-columns: 1fr;
   }
 
   .experience-row summary {
