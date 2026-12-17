@@ -536,18 +536,23 @@ mark.hl-yellow {
   max-width: 620px;
 }
 
-.hero-status {
+.hero-status-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  max-width: 660px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-status-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  max-width: 620px;
-  margin: 0 0 26px;
-  padding: 13px 0;
-  border-top: 1px solid var(--line);
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.012em;
   color: var(--ink);
 }

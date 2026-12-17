@@ -56,15 +56,16 @@ window.addEventListener('scroll', () => {
   lastScrollY = currentY;
 }, { passive: true });
 
-// Live Hong Kong clock (tabular 24h) and Jan 1, 2027 role-prefix switch.
+// Live Hong Kong clock (tabular 24h) and date-scheduled "Incoming" prefix removal.
 const clock = document.querySelector('#hk-clock');
-const JAN_1_2027_HKT = Date.parse('2027-01-01T00:00:00+08:00');
-const incomingNodes = document.querySelectorAll('[data-incoming]');
+const incomingNodes = document.querySelectorAll('[data-incoming-until]');
 
 function syncDateDependentCopy(nowMs) {
-  const isOnOrAfterJan2027 = nowMs >= JAN_1_2027_HKT;
   incomingNodes.forEach(node => {
-    node.hidden = isOnOrAfterJan2027;
+    const cutoffMs = Date.parse(node.dataset.incomingUntil);
+    if (!Number.isNaN(cutoffMs)) {
+      node.hidden = nowMs >= cutoffMs;
+    }
   });
 }
 
