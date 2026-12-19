@@ -530,6 +530,11 @@ mark.hl-yellow {
   max-width: 620px;
 }
 
+.hero-lead strong,
+.hero-status-item strong {
+  font-weight: 600;
+}
+
 .hero-status-list {
   list-style: none;
   padding: 0;
@@ -602,31 +607,6 @@ mark.hl-yellow {
 .media-overlay-btn:hover {
   background: rgba(24, 24, 24, 0.92);
   border-color: rgba(255, 255, 255, 0.6);
-}
-
-.interest-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 28px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  font: 400 12px/1.4 var(--mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-subtle);
-}
-
-.interest-strip a {
-  color: var(--ink);
-  text-decoration: none;
-  margin-left: auto;
-  transition: opacity 0.2s ease;
-}
-
-.interest-strip a:hover {
-  opacity: 0.6;
 }
 
 /* Section: Work */
