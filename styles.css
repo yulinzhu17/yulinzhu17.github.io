@@ -732,6 +732,11 @@ mark.hl-yellow {
   color: var(--ink-muted);
 }
 
+.company-parenthetical strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .role-main p {
   font-size: 15px;
   font-weight: 300;
