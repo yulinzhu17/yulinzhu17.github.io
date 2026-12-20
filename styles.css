@@ -2,6 +2,8 @@
   --bg-white: #ffffff;
   --bg-stone: #ecece7;
   --bg-stone-soft: rgba(236, 236, 231, 0.62);
+  --bg-sheet: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.94);
   --ink: #2b2b2b;
   --ink-secondary: #b8b8b3;
   --ink-eyebrow: #666666;
@@ -9,10 +11,46 @@
   --ink-subtle: rgba(43, 43, 43, 0.44);
   --line: rgba(43, 43, 43, 0.16);
   --line-strong: rgba(43, 43, 43, 0.28);
+  --hover-wash: rgba(236, 236, 231, 0.45);
+  --open-wash: rgba(236, 236, 231, 0.35);
+  --hl-yellow: #fff078;
+  --hl-ink: #2b2b2b;
   --dot-blink: #a8a8a2;
   --live-green: #76a26a;
+  --bid: #76a26a;
+  --bid-soft: rgba(118, 162, 106, 0.2);
+  --ask: #d27772;
+  --ask-soft: rgba(210, 119, 114, 0.2);
+  --sheet-shadow: 0 1px 2px rgba(43, 43, 43, 0.06), 0 12px 40px rgba(43, 43, 43, 0.09);
   --sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html[data-theme="dark"] {
+  --bg-white: #171716;
+  --bg-stone: #21211f;
+  --bg-stone-soft: #1c1c1a;
+  --bg-sheet: #242422;
+  --header-bg: rgba(23, 23, 22, 0.94);
+  --ink: #ecece7;
+  --ink-secondary: #686862;
+  --ink-eyebrow: #9c9c95;
+  --ink-muted: rgba(236, 236, 231, 0.66);
+  --ink-subtle: rgba(236, 236, 231, 0.44);
+  --line: rgba(236, 236, 231, 0.14);
+  --line-strong: rgba(236, 236, 231, 0.28);
+  --hover-wash: rgba(255, 255, 255, 0.04);
+  --open-wash: rgba(255, 255, 255, 0.03);
+  --hl-yellow: #ffe268;
+  --hl-ink: #171716;
+  --dot-blink: #7c7c75;
+  --live-green: #85b878;
+  --bid: #85b878;
+  --bid-soft: rgba(133, 184, 120, 0.22);
+  --ask: #de8580;
+  --ask-soft: rgba(222, 133, 128, 0.22);
+  --sheet-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 44px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
 }
 
 *,
@@ -136,10 +174,10 @@ summary:focus-visible,
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
-  transition: transform 320ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: transform 320ms cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.2s ease;
 }
 
 .site-header.is-hidden {
@@ -211,11 +249,12 @@ summary:focus-visible,
   flex: none;
 }
 
+.theme-toggle,
 .index-toggle,
 .index-close {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   padding: 6px 0;
   border: 0;
   background: transparent;
@@ -225,9 +264,24 @@ summary:focus-visible,
   transition: opacity 0.2s ease;
 }
 
+.index-toggle,
+.index-close {
+  gap: 11px;
+}
+
+.theme-toggle:hover,
 .index-toggle:hover,
 .index-close:hover {
   opacity: 0.6;
+}
+
+.theme-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.25px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  flex: none;
 }
 
 .index-bars {
@@ -260,8 +314,8 @@ summary:focus-visible,
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: var(--ink);
-  color: var(--bg-white);
+  background: #1e1e1c;
+  color: #ffffff;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -272,7 +326,7 @@ summary:focus-visible,
 }
 
 .index-close {
-  color: var(--bg-white);
+  color: #ffffff;
 }
 
 .index-close-icon {
@@ -299,8 +353,8 @@ summary:focus-visible,
 }
 
 .index-contents-bar {
-  background: var(--bg-stone);
-  color: var(--ink);
+  background: #ecece7;
+  color: #1e1e1c;
   padding: 12px 0;
   font-size: 13px;
   font-weight: 400;
@@ -339,7 +393,7 @@ summary:focus-visible,
 
 .index-meta i {
   font-style: normal;
-  color: var(--bg-white);
+  color: #ffffff;
 }
 
 /* Shared Editorial Typography & Motifs */
@@ -390,8 +444,8 @@ h2 {
 }
 
 mark.hl-yellow {
-  background: linear-gradient(180deg, transparent 10%, #fff078 10%, #fff078 92%, transparent 92%);
-  color: var(--ink);
+  background: linear-gradient(180deg, transparent 10%, var(--hl-yellow) 10%, var(--hl-yellow) 92%, transparent 92%);
+  color: var(--hl-ink);
   font-weight: 400;
   padding: 0 0.22em;
   margin: 0 -0.04em;
@@ -670,7 +724,7 @@ mark.hl-yellow {
 }
 
 .experience-row[open] {
-  background: rgba(236, 236, 231, 0.35);
+  background: var(--open-wash);
 }
 
 .experience-row summary {
@@ -690,7 +744,7 @@ mark.hl-yellow {
 }
 
 .experience-row summary:hover {
-  background: rgba(236, 236, 231, 0.45);
+  background: var(--hover-wash);
 }
 
 .role-index {
@@ -715,6 +769,18 @@ mark.hl-yellow {
 .role-logos-multi img {
   width: 30px;
   height: 30px;
+}
+
+html[data-theme="dark"] .logo-pulsar {
+  filter: brightness(1.35) saturate(0.95);
+}
+
+html[data-theme="dark"] .logo-millennium {
+  filter: brightness(1.85) saturate(0.85);
+}
+
+html[data-theme="dark"] .logo-kronos {
+  filter: invert(0.86);
 }
 
 .role-main h3 {
@@ -850,7 +916,7 @@ mark.hl-yellow {
 }
 
 .education-card {
-  background: var(--bg-white);
+  background: var(--bg-sheet);
   border: 1px solid var(--line);
   border-radius: 0;
   padding: 24px 28px 32px;
@@ -901,6 +967,24 @@ mark.hl-yellow {
 
 .school-top img.crest-multiply {
   mix-blend-mode: multiply;
+}
+
+html[data-theme="dark"] .school-top img {
+  filter: grayscale(1) brightness(1.3);
+}
+
+html[data-theme="dark"] .education-card:hover .school-top img:not(.crest-invert):not(.crest-multiply) {
+  filter: none;
+}
+
+html[data-theme="dark"] .school-top img.crest-invert {
+  filter: none;
+  opacity: 0.9;
+}
+
+html[data-theme="dark"] .school-top img.crest-multiply {
+  mix-blend-mode: screen;
+  filter: grayscale(1) invert(1) contrast(1.18);
 }
 
 .education-card h3 {
@@ -1030,7 +1114,7 @@ mark.hl-yellow {
   height: 36px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  background: var(--bg-white);
+  background: var(--bg-sheet);
   font: 400 12px/1 var(--mono);
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
@@ -1067,8 +1151,8 @@ mark.hl-yellow {
 }
 
 .gallery-sheet {
-  background: var(--bg-white);
-  box-shadow: 0 1px 2px rgba(43, 43, 43, 0.06), 0 12px 40px rgba(43, 43, 43, 0.09);
+  background: var(--bg-sheet);
+  box-shadow: var(--sheet-shadow);
 }
 
 .photo-wrap {

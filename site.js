@@ -42,6 +42,35 @@ document.addEventListener('keydown', event => {
   }
 });
 
+// Night-Desk Dark Theme Toggle (default light).
+const themeToggle = document.querySelector('#theme-toggle');
+const themeLabel = document.querySelector('#theme-label');
+const metaThemeColor = document.querySelector('#meta-theme-color');
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  if (isDark) {
+    document.documentElement.dataset.theme = 'dark';
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeLabel.textContent = isDark ? 'Light' : 'Dark';
+  if (metaThemeColor) {
+    metaThemeColor.content = isDark ? '#171716' : '#ffffff';
+  }
+}
+
+applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try {
+    localStorage.setItem('yulin-theme', next);
+  } catch { /* Private mode fallback. */ }
+});
+
 // Scroll-aware header: pins smoothly when scrolling up, tucks away on downward scroll.
 let lastScrollY = window.scrollY;
 window.addEventListener('scroll', () => {

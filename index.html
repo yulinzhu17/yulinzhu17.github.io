@@ -4,14 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Yulin Zhu. Statistics PhD at CUHK. Quant finance, agentic AI, baseball.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffffff" id="meta-theme-color">
   <title>Yulin Zhu | Statistics, Finance &amp; Baseball</title>
+  <script>
+    try {
+      if (localStorage.getItem('yulin-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.getElementById('meta-theme-color').content = '#171716';
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261221-lotech18">
-  <script src="site.js?v=20261221-lotech18" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261221-lotech22">
+  <script src="site.js?v=20261221-lotech22" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +35,10 @@
       </nav>
       <div class="nav-tools">
         <span class="local-time" aria-label="Hong Kong local time"><i class="live-dot" aria-hidden="true"></i>HKG <time id="hk-clock"></time></span>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle dark theme" aria-pressed="false">
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span id="theme-label">Dark</span>
+        </button>
         <button class="index-toggle" type="button" aria-expanded="false" aria-controls="index-drawer">
           <span>Index</span>
           <span class="index-bars" aria-hidden="true"></span>
@@ -151,7 +163,7 @@
             <summary>
               <span class="role-index">03</span>
               <div class="role-logos" aria-hidden="true">
-                <img src="logo-pulsar.png" alt="" width="36" height="36" loading="lazy">
+                <img class="logo-pulsar" src="logo-pulsar.png" alt="" width="36" height="36" loading="lazy">
               </div>
               <div class="role-main">
                 <h3>Pulsar</h3>
@@ -169,7 +181,7 @@
             <summary>
               <span class="role-index">04</span>
               <div class="role-logos" aria-hidden="true">
-                <img src="logo-millennium.png" alt="" width="36" height="36" loading="lazy">
+                <img class="logo-millennium" src="logo-millennium.png" alt="" width="36" height="36" loading="lazy">
               </div>
               <div class="role-main">
                 <h3>Millennium</h3>
@@ -187,7 +199,7 @@
             <summary>
               <span class="role-index">05</span>
               <div class="role-logos" aria-hidden="true">
-                <img src="logo-kronos.svg" alt="" width="36" height="36" loading="lazy">
+                <img class="logo-kronos" src="logo-kronos.svg" alt="" width="36" height="36" loading="lazy">
               </div>
               <div class="role-main">
                 <h3>Kronos Research <span class="company-parenthetical">(when they were still a crypto market maker)</span></h3>
