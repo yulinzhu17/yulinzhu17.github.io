@@ -675,10 +675,10 @@ mark.hl-yellow {
 
 .experience-row summary {
   display: grid;
-  grid-template-columns: 44px 1fr 120px 32px;
-  gap: 20px;
+  grid-template-columns: 36px auto 1fr 110px 32px;
+  gap: 18px;
   align-items: center;
-  padding: 26px 8px;
+  padding: 24px 8px;
   cursor: pointer;
   list-style: none;
   transition: background 0.2s ease;
@@ -697,6 +697,24 @@ mark.hl-yellow {
   font: 400 12px/1 var(--mono);
   color: var(--ink-subtle);
   font-variant-numeric: tabular-nums;
+}
+
+.role-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.role-logos img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex: none;
+}
+
+.role-logos-multi img {
+  width: 30px;
+  height: 30px;
 }
 
 .role-main h3 {
@@ -749,7 +767,7 @@ mark.hl-yellow {
 }
 
 .role-description {
-  padding: 0 56px 26px 72px;
+  padding: 0 56px 26px 116px;
   max-width: 820px;
   font-size: 16px;
   font-weight: 300;
@@ -1407,9 +1425,23 @@ html.js-ready [data-reveal].is-visible {
   }
 
   .experience-row summary {
-    grid-template-columns: 30px 1fr 28px;
+    grid-template-columns: 24px auto 1fr 28px;
     gap: 12px;
     padding: 20px 4px;
+  }
+
+  .role-logos img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .role-logos-multi {
+    gap: 4px;
+  }
+
+  .role-logos-multi img {
+    width: 24px;
+    height: 24px;
   }
 
   .location-tag {
@@ -1417,7 +1449,7 @@ html.js-ready [data-reveal].is-visible {
   }
 
   .role-description {
-    padding: 0 16px 22px 42px;
+    padding: 0 16px 22px 40px;
   }
 
   .gallery-footer {
