@@ -1,13 +1,13 @@
-I am a 2024-entry `PhD` student in statistics at [CUHK](https://www.sta.cuhk.edu.hk/) in Sha Tin, NT. I am supervised by **Dr. Tony Sit** and **Dr. Hoi-Ying Wong**. I am from Toronto, Ontario, Canada. 
+I am a 2024-entry `Ph.D.` student in statistics at [CUHK](https://www.sta.cuhk.edu.hk/) in Sha Tin, NT. I am supervised by **Dr. Tony Sit** and **Dr. Hoi-Ying Wong**. I am from Toronto, Ontario, Canada. 
 
 ## Education 
-- `PhD`, Statistics @[CUHK](https://www.cuhk.edu.hk/english/index.html) (2024.8-present)
+- `Ph.D.`, Statistics @[CUHK](https://www.cuhk.edu.hk/english/index.html) (2024.8-present)
 - `MSc`, Financial Engineering @[Columbia](https://www.columbia.edu) (2022.8-2023.12)
 - `BSc`, Applied Math & Statistics @[Johns Hopkins](https://www.jhu.edu) (2017.8-2021.5)
 - `High School` & `Varsity Baseball` @[Hotchkiss](https://www.hotchkiss.org/) (2017 Class)
 
 ## Interests
-- Before pursuing my PhD, I worked full-time as a `junior trader` in high-frequency cryptocurrency market making at [Pulsar](https://www.pulsar.com) (HK office), focusing on applying deep learning to reduce adverse selection. 
+- Before pursuing my Ph.D., I worked full-time as a `junior trader` in high-frequency cryptocurrency market making at [Pulsar](https://www.pulsar.com) (HK office), focusing on applying deep learning to reduce adverse selection. 
 
 - In addition to my full time experience, I have interned as a `summer analyst` in equity derivatives and volatilty risk at [Millennium](https://www.mlp.com) (NYC office). I have also interned as a `quant researcher` in high-frequency cryptocurrency trading at [Kronos Research](https://www.kronosresearch.com).
 
