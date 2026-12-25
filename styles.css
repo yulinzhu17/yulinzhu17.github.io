@@ -75,7 +75,6 @@ body {
   font-weight: 300;
   font-size: 18px;
   line-height: 1.5;
-  text-transform: lowercase;
   font-feature-settings: "cv03" on, "cv04" on, "cv09" on, "cv11" on;
 }
 
@@ -93,7 +92,6 @@ button,
 input {
   font: inherit;
   color: inherit;
-  text-transform: inherit;
 }
 
 button,
@@ -202,10 +200,6 @@ summary:focus-visible,
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.name-title {
-  text-transform: none;
 }
 
 .desktop-nav {
@@ -475,7 +469,6 @@ mark.hl-yellow {
   border-top: 1px dashed var(--line);
   font: 400 12px/1.4 var(--mono);
   letter-spacing: 0.02em;
-  text-transform: lowercase;
   color: var(--ink-subtle);
 }
 
@@ -659,7 +652,6 @@ mark.hl-yellow {
   color: #ffffff;
   font: 400 11px/1 var(--mono);
   letter-spacing: 0.04em;
-  text-transform: lowercase;
   text-decoration: none;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
@@ -862,7 +854,6 @@ html[data-theme="dark"] .logo-kronos {
 .role-description .company-note {
   font: 400 12px/1.4 var(--mono);
   color: var(--ink-subtle);
-  text-transform: lowercase;
   letter-spacing: 0.02em;
 }
 
